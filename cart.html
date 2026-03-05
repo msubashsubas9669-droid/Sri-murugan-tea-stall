@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Murugan Tea Stall – Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">Sri Murugan Tea Stall</a>
+        <nav id="mainNav" class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="cart.html" class="active">Cart</a>
+          <a href="admin.html">Admin</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <a href="cart.html" id="cartIcon" class="cart-icon-wrap" aria-label="View cart">
+            <span>🛒</span>
+            <span id="cartCount" class="cart-badge empty">0</span>
+          </a>
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section alt fade-in-section">
+        <div class="container section-content">
+          <h2>Your Order Cart</h2>
+          <p>Review your items below. Click <strong>Place Order</strong> to choose payment and enter your details.</p>
+
+          <div class="main-layout" style="margin-top: 1.5rem;">
+            <div class="menu-column">
+              <div class="cart-items-wrap">
+                <h3 class="cart-items-heading">Cart Items</h3>
+                <div id="cartItems" class="cart-items-list"></div>
+              </div>
+              <div class="cart-summary" style="border-top: 2px solid var(--cream-muted); padding-top: 1rem; margin-top: 1rem;">
+                <div class="cart-total-row">
+                  <span>Grand Total</span>
+                  <span>₹<span id="cartTotal">0</span></span>
+                </div>
+                <div class="cart-buttons-wrap">
+                  <button id="clearCartBtn" class="btn ghost">Clear Cart</button>
+                  <a href="menu.html" class="btn outline">Continue Shopping</a>
+                  <button type="button" id="placeOrderBtn" class="btn primary">Place Order</button>
+                </div>
+              </div>
+            </div>
+
+            <aside class="cart-panel">
+              <header class="cart-header">
+                <h3>Checkout</h3>
+                <p class="cart-subtitle">Click <strong>Place Order</strong> on the left, then choose payment method and enter your details.</p>
+              </header>
+              <p class="cart-help-text">Add items from the <a href="menu.html">Menu</a> page, then come back here to place your order.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Step 1: Payment method -->
+    <div id="paymentMethodModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Choose Payment</h3>
+          <button type="button" id="closePaymentMethod" class="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="margin-bottom: 1rem;">How would you like to pay?</p>
+          <div class="payment-options">
+            <button type="button" id="payNowBtn" class="btn primary full-width" style="margin-bottom: 0.75rem;">Pay Now (Online)</button>
+            <button type="button" id="cashOnDeliveryBtn" class="btn outline full-width">Cash on Delivery</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Customer details -->
+    <div id="customerDetailsModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Your Details</h3>
+          <button type="button" id="closeCustomerDetails" class="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="orderForm" class="admin-form">
+            <div class="form-row">
+              <label for="orderName">Name *</label>
+              <input type="text" id="orderName" placeholder="Your name" required />
+            </div>
+            <div class="form-row">
+              <label for="orderPhone">Mobile Number *</label>
+              <input type="tel" id="orderPhone" placeholder="e.g. 9360797855" required />
+            </div>
+            <div class="form-row">
+              <label for="orderAddress">Address *</label>
+              <textarea id="orderAddress" rows="3" placeholder="Full address or 'Dine In'" required></textarea>
+            </div>
+            <div class="form-row">
+              <label>Order Type</label>
+              <div class="order-type-wrap">
+                <label><input type="radio" name="orderType" value="dinein" checked /> Dine In</label>
+                <label><input type="radio" name="orderType" value="homedelivery" /> Home Delivery</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="orderMessage">Message (optional)</label>
+              <textarea id="orderMessage" rows="2" placeholder="Special instructions..."></textarea>
+            </div>
+            <button type="submit" id="submitDetailsBtn" class="btn primary full-width">Continue</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: QR (Pay Now only) -->
+    <div id="qrModal" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Pay Now</h3>
+          <button type="button" id="closeQrModal" class="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="modal-body payment-body">
+          <p class="payment-text">Scan the QR code to pay. Amount: <strong>₹<span id="qrAmount">0</span></strong></p>
+          <div class="qr-wrap">
+            <div class="qr-placeholder">
+              <img
+                src="assets/QR code.jpeg"
+                alt="Sri Murugan Tea Stall QR"
+              />
+            </div>
+          </div>
+          <button type="button" id="confirmPaymentAndSendBtn" class="btn primary full-width">Confirm Payment &amp; Send Order to WhatsApp</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Sri Murugan Tea Stall &middot; Kalveerampalayam, Coimbatore 641046</p>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="cart.js"></script>
+  </body>
+</html>

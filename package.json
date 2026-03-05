@@ -1,0 +1,15 @@
+{
+  "name": "sri-murugan-tea-stall",
+  "version": "1.0.0",
+  "description": "Simple multi-page website for Sri Murugan Tea Stall with menu, billing, and monthly sales reports.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
+

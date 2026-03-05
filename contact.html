@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Murugan Tea Stall – Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">Sri Murugan Tea Stall</a>
+        <nav id="mainNav" class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="cart.html">Cart</a>
+          <a href="admin.html">Admin</a>
+          <a href="contact.html" class="active">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <a href="cart.html" id="cartIcon" class="cart-icon-wrap" aria-label="View cart">
+            <span>🛒</span>
+            <span id="cartCount" class="cart-badge empty">0</span>
+          </a>
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section contact-page fade-in-section">
+        <div class="container section-content">
+          <h2>Contact Us</h2>
+
+          <div class="contact-address-box">
+            <h3>Sri Murugan Tea Stall</h3>
+            <p><strong>Address:</strong><br>
+            Kalveerampalayam<br>
+            Coimbatore 641046<br>
+            Tamil Nadu, India</p>
+            <p><strong>Phone:</strong> <a href="tel:+919360797855">+91 93607 97855</a></p>
+            <a href="https://wa.me/919360797855" target="_blank" rel="noopener" class="whatsapp-btn">
+              WhatsApp Us
+            </a>
+          </div>
+
+          <h3>Find Us on Map</h3>
+          <div class="contact-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.23456789!2d76.99!3d11.02!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859af2f4cb1dd%3A0x6b7fa0999ff4d6b!2sKalveerampalayam%2C%20Coimbatore%2C%20Tamil%20Nadu%20641046!5e0!3m2!1sen!2sin!4v1700000000000"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Sri Murugan Tea Stall - Kalveerampalayam, Coimbatore 641046"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Sri Murugan Tea Stall &middot; Kalveerampalayam, Coimbatore 641046</p>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        updateCartBadge();
+        setupNavToggle();
+        setupFadeIn();
+      });
+    </script>
+  </body>
+</html>

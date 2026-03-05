@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Murugan Tea Stall – Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">Sri Murugan Tea Stall</a>
+        <nav id="mainNav" class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="cart.html">Cart</a>
+          <a href="admin.html" class="active">Admin</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <a href="cart.html" id="cartIcon" class="cart-icon-wrap" aria-label="View cart">
+            <span>🛒</span>
+            <span id="cartCount" class="cart-badge empty">0</span>
+          </a>
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section fade-in-section">
+        <div class="container section-content">
+          <h2>Admin Area</h2>
+          <p class="admin-note">Admin access is protected. Customers cannot change menu or orders.</p>
+
+          <div id="adminLoginSection" class="admin-card">
+            <h3>Admin Login</h3>
+            <form id="adminLoginForm" class="admin-form">
+              <div class="form-row">
+                <label for="adminUsername">Username</label>
+                <input type="text" id="adminUsername" autocomplete="off" required />
+              </div>
+              <div class="form-row">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" autocomplete="off" required />
+              </div>
+              <button type="submit" class="btn primary">Login</button>
+              <p class="admin-hint">username and password of admin</p>
+            </form>
+          </div>
+
+          <div id="adminDashboard" class="admin-dashboard hidden">
+            <div class="admin-dashboard-header">
+              <h3>Dashboard</h3>
+              <button id="adminLogoutBtn" class="btn ghost small">Logout</button>
+            </div>
+            <div class="admin-grid">
+              <section class="admin-card">
+                <h4>Manage Menu Items</h4>
+                <form id="itemForm" class="admin-form" enctype="multipart/form-data">
+                  <input type="hidden" id="editItemId" />
+                  <div class="form-row">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" required />
+                  </div>
+                  <div class="form-row">
+                    <label for="itemPrice">Price (₹)</label>
+                    <input type="number" id="itemPrice" min="1" step="1" required />
+                  </div>
+                  <div class="form-row">
+                    <label for="itemCategory">Category</label>
+                    <select id="itemCategory" required>
+                      <option value="tea">Tea</option>
+                      <option value="coffee">Coffee</option>
+                      <option value="snacks">Snacks</option>
+                      <option value="cooldrinks">Cool Drinks</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <label for="itemImage">Image (optional)</label>
+                    <input type="file" id="itemImage" accept="image/*" />
+                  </div>
+                  <div class="admin-form-actions">
+                    <button type="submit" class="btn primary"><span id="itemFormSubmitLabel">Add Item</span></button>
+                    <button type="button" id="cancelEditItemBtn" class="btn ghost small hidden">Cancel Edit</button>
+                  </div>
+                </form>
+                <div class="admin-table-wrap">
+                  <table class="admin-table">
+                    <thead>
+                      <tr><th>Item</th><th>Category</th><th>Price (₹)</th><th>Image</th><th>Actions</th></tr>
+                    </thead>
+                    <tbody id="adminItemsTableBody"></tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="admin-card">
+                <h4>Order History</h4>
+                <div class="admin-table-wrap">
+                  <table class="admin-table">
+                    <thead>
+                      <tr><th>Date</th><th>Customer</th><th>Total (₹)</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="orderHistoryBody"></tbody>
+                  </table>
+                </div>
+                <h4 class="mt-2">Monthly Sales Summary</h4>
+                <ul id="monthlySummary" class="summary-list"></ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Sri Murugan Tea Stall</p>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

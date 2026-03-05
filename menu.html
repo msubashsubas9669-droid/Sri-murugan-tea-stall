@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Murugan Tea Stall – Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">Sri Murugan Tea Stall</a>
+        <nav id="mainNav" class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="menu.html" class="active">Menu</a>
+          <a href="cart.html">Cart</a>
+          <a href="admin.html">Admin</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <div class="search-wrap">
+            <input type="text" id="searchInput" placeholder="Search..." aria-label="Search" />
+            <select id="categoryFilter" aria-label="Filter">
+              <option value="all">All</option>
+              <option value="tea">Tea</option>
+              <option value="coffee">Coffee</option>
+              <option value="snacks">Snacks</option>
+              <option value="cooldrinks">Cool Drinks</option>
+            </select>
+          </div>
+          <a href="cart.html" id="cartIcon" class="cart-icon-wrap" aria-label="View cart">
+            <span>🛒</span>
+            <span id="cartCount" class="cart-badge empty">0</span>
+          </a>
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section alt fade-in-section">
+        <div class="container section-content">
+          <h2>Our Menu</h2>
+          <p>Choose your favourite tea, coffee, snacks and cool drinks.</p>
+          <div id="menuGrid" class="menu-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <button id="floatingCartBtn" class="floating-cart-btn" aria-label="Open cart">
+      🛒 <span id="floatingCartCount" class="cart-badge empty">0</span>
+    </button>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Sri Murugan Tea Stall &middot; Kalveerampalayam, Coimbatore 641046</p>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="menu.js"></script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sri Murugan Tea Stall – Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">Sri Murugan Tea Stall</a>
+        <nav id="mainNav" class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="cart.html">Cart</a>
+          <a href="admin.html">Admin</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <a href="cart.html" id="cartIcon" class="cart-icon-wrap" aria-label="View cart">
+            <span>🛒</span>
+            <span id="cartCount" class="cart-badge empty">0</span>
+          </a>
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero fade-in-section">
+        <div class="container hero-content">
+          <h1>Sri Murugan Tea Stall</h1>
+          <p class="tagline">Fresh tea, coffee, snacks & cool drinks in Coimbatore.</p>
+          <div class="hero-actions">
+            <a href="menu.html" class="btn primary">View Menu</a>
+            <a href="contact.html" class="btn outline">Contact Us</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container section-content">
+          <h2>Welcome</h2>
+          <p>
+            We serve hot tea, filter coffee, snacks and cool drinks daily at affordable prices.
+            Order online or visit us at Kalveerampalayam, Coimbatore.
+          </p>
+          <div class="hero-actions" style="margin-top: 1.5rem;">
+            <a href="menu.html" class="btn primary">Order Now</a>
+            <a href="contact.html" class="btn outline">Find Us</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Sri Murugan Tea Stall &middot; Kalveerampalayam, Coimbatore 641046</p>
+      </div>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        updateCartBadge();
+        setupNavToggle();
+        setupFadeIn();
+      });
+    </script>
+  </body>
+</html>
